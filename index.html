@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Pixel Art Spaceship Sprite Generator — HullLoom Lite | 2D Starfighter, Mech &amp; Vehicle Sprites Online</title>
+<meta name="description" content="Free procedural 2D pixel art spaceship sprite generator that runs in your browser. Create starfighters, mechs, hover tanks and top-down vehicles — Interceptor, Assault Mech, Hover Tank and Stealth Dart — with 4 free presets, 4 free palettes, deterministic seeds and outline modes. Export a free 32×32 ship PNG. HullLoom Full Version adds all 16 archetypes, 24 presets, 14 palettes, 48×48 / 64×64 cells, 4-frame animated thruster strips, URP 2D emission glow masks, 4/9/16 fleet roster sheets and a Unity 2022.3/6 Editor plugin with 1-Click Ship Prefab.">
+<meta name="keywords" content="free pixel art spaceship generator, spaceship sprite generator, starfighter sprite, shmup sprites, mecha sprite, top-down vehicle sprite, procedural generation, sprite sheet, unity 2d, game assets">
+<meta name="author" content="Zhang Jun Wen">
+<meta name="copyright" content="Copyright (c) 2026 Zhang Jun Wen">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b0f19">
+<link rel="canonical" href="https://junwen0521.github.io/hullloom-lite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HullLoom Lite">
+<meta property="og:title" content="HullLoom Lite — Free Pixel Art Spaceship Sprite Generator Online">
+<meta property="og:description" content="Free browser procedural 2D pixel art spaceship, mech and vehicle sprite generator: 4 archetypes, 4 presets, 4 palettes, deterministic seeds, free 32×32 ship PNG export. Full Version adds 16 archetypes, 24 presets, 14 palettes, 48×48 / 64×64, 4-frame thruster strips, URP 2D emission masks, fleet rosters and a Unity plugin.">
+<meta property="og:image" content="https://junwen0521.github.io/hullloom-lite/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HullLoom — procedural 2D pixel art spaceship and vehicle sprite sheets">
+<meta property="og:url" content="https://junwen0521.github.io/hullloom-lite/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HullLoom Lite — Free Pixel Art Spaceship Sprite Generator Online">
+<meta name="twitter:description" content="Free procedural pixel art spaceship, starfighter, mech and vehicle sprites with deterministic seeds, palettes and free 32×32 PNG export.">
+<meta name="twitter:image" content="https://junwen0521.github.io/hullloom-lite/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b1a33%22/><polygon points=%2216,3 22,20 16,17 10,20%22 fill=%22%2338bdf8%22/><rect x=%2214%22 y=%2221%22 width=%224%22 height=%226%22 fill=%22%2352e0ff%22/></svg>">
+<link rel="stylesheet" href="lite.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "HullLoom Lite",
+  "url": "https://junwen0521.github.io/hullloom-lite/",
+  "applicationCategory": "DesignApplication",
+  "applicationSubCategory": "Pixel art spaceship sprite generator",
+  "operatingSystem": "Any (web browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Zhang Jun Wen" }
+}
+</script>
+</head>
+<body>
+<div class="promo-banner" id="promoBanner">
+  <span class="promo-text"><strong>HullLoom Lite</strong> · Free Browser Edition — 4 ship archetypes, 4 presets, 4 palettes, seed randomize &amp; free 32×32 static ship PNG export.</span>
+  <a class="cta" id="bannerCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+</div>
+
+<header class="top">
+  <div class="logo" aria-hidden="true">H</div>
+  <div>
+    <h1>HullLoom <span class="lite-tag">Lite</span></h1>
+    <p class="sub">Free Procedural 2D Pixel Art Spaceship, Mecha &amp; Top-Down Vehicle Sprite Generator · 100% offline · deterministic seeds</p>
+  </div>
+  <div class="spacer"></div>
+  <span class="badge">4 free archetypes</span><span class="badge">4 free presets</span><span class="badge">4 free palettes</span><span class="badge">32 px PNG export</span>
+</header>
+
+<main class="app">
+  <section class="panel" id="leftPanel" aria-label="Ship archetype, presets and palettes">
+    <h2>Ship archetype <span class="count">4 free / 16</span></h2>
+    <div class="archGrid" id="archGrid"></div>
+
+    <h2>Presets <span class="count">4 free / 24</span></h2>
+    <div class="presets" id="presetButtons"></div>
+
+    <h2>Faction palette <span class="count">4 free / 14</span></h2>
+    <div class="palettes" id="paletteButtons"></div>
+
+    <h2>Hull modules (wings, cockpit, weapons, engines)</h2>
+    <div class="seg" id="partsSeg">
+      <button class="locked" data-lock="modules">Wing / Fin <span class="lock">🔒 PRO</span></button>
+      <button class="locked" data-lock="modules">Cockpit / Bridge <span class="lock">🔒 PRO</span></button>
+      <button class="locked" data-lock="modules">Weapon Pods <span class="lock">🔒 PRO</span></button>
+      <button class="locked" data-lock="modules">Engine Nozzles <span class="lock">🔒 PRO</span></button>
+    </div>
+
+    <h2>Outline</h2>
+    <div class="seg" id="outlineSeg">
+      <button data-outline="0" class="active">Black</button>
+      <button data-outline="1">Darkened Tint</button>
+      <button data-outline="2">None</button>
+    </div>
+
+    <h2>Orientation</h2>
+    <div class="seg" id="orientSeg">
+      <button data-orient="0" class="active">Up (vertical)</button>
+      <button data-orient="1">Right (horizontal)</button>
+    </div>
+
+    <h2>Cell size</h2>
+    <div class="seg" id="sizeSeg">
+      <button data-size="32" class="active">32×32</button>
+      <button data-size="48" class="locked" data-lock="hd">48×48 HD <span class="lock">🔒 PRO</span></button>
+      <button data-size="64" class="locked" data-lock="hd">64×64 HD <span class="lock">🔒 PRO</span></button>
+    </div>
+
+    <h2>Energy shield ring <span class="lock">🔒 PRO</span></h2>
+    <div class="seg"><button class="locked" data-lock="shield">Shield Ring <span class="lock">🔒 PRO</span></button></div>
+  </section>
+
+  <section class="stage" aria-label="Ship preview">
+    <div class="panel toolbar">
+      <span class="hint">Zoom</span>
+      <div class="seg" id="zoomSeg">
+        <button data-zoom="2">2x</button>
+        <button data-zoom="4">4x</button>
+        <button data-zoom="6" class="active">6x</button>
+        <button data-zoom="8">8x</button>
+      </div>
+      <span class="hint">Backdrop</span>
+      <div class="seg" id="bgSeg">
+        <button data-bg="space" class="active">Deep Space</button>
+        <button data-bg="checker">Checkerboard</button>
+        <button data-bg="light">Light</button>
+      </div>
+      <button class="locked" data-lock="anim">▶ 4-Frame Thruster Animation <span class="lock">🔒 PRO</span></button>
+      <button class="locked" data-lock="emission">Emission Mask Preview <span class="lock">🔒 PRO</span></button>
+    </div>
+    <div class="canvasWrap bg-space" id="previewWrap">
+      <canvas id="preview" width="192" height="192" aria-label="Spaceship preview"></canvas>
+    </div>
+    <div class="frameInfo" id="frameInfo">Static base frame · 32×32</div>
+    <div class="status" id="status" role="status"></div>
+
+    <div class="panel seo">
+      <h2>Free pixel art spaceship sprite generator for indie games</h2>
+      <p>HullLoom Lite procedurally draws crisp <strong>2D pixel art spaceships</strong>, <strong>starfighters</strong>, <strong>mechs</strong> and <strong>top-down vehicles</strong> right in your browser. Pick an Interceptor, Assault Mech, Hover Tank or Stealth Dart, load one of 4 starter presets, switch between 4 faction palettes, change the deterministic seed to discover new hulls, choose the outline style and orientation, and export a free <strong>32×32 ship PNG</strong>. No install, no account, no uploads — it works offline from a downloaded copy too. Every sprite you generate is yours to use in commercial and non-commercial games.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="rightPanel" aria-label="Seed, current ship and export">
+    <h2>Current ship</h2>
+    <div class="kv" id="shipKv"></div>
+
+    <label for="seedInput">Seed (deterministic)</label>
+    <div class="row">
+      <input type="number" id="seedInput" min="0" max="2147483647" step="1" value="104729">
+      <button id="btnRandom" style="flex:0 0 auto">🎲 Randomize</button>
+    </div>
+
+    <h2 style="margin-top:16px">Export (32×32 cells)</h2>
+    <div class="exportList">
+      <button id="btnExportPng" class="primary">⬇ Ship PNG (32×32, free)</button>
+      <button id="btnExportStrip" class="locked" data-lock="strip">4-Frame Animated Thruster Strip PNG <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportEmission" class="locked" data-lock="emission">4-Frame URP 2D Emission Glow Mask PNG <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportHd" class="locked" data-lock="hd">48×48 / 64×64 HD Exports <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportRoster" class="locked" data-lock="roster">Fleet Roster Sheet PNG (4 / 9 / 16) <span class="lock">🔒 PRO</span></button>
+      <button id="btnExportPreset" class="locked" data-lock="preset">Export Preset (.hullloom.json) <span class="lock">🔒 PRO</span></button>
+      <button id="btnUnity" class="locked" data-lock="unity">Unity 2022.3/6 Editor Plugin &amp; 1-Click Ship Prefab <span class="lock">🔒 PRO</span></button>
+    </div>
+
+    <div class="upgrade" id="upgradeBox">
+      <h3>HullLoom Full Version</h3>
+      <ul>
+        <li>All <strong>16 archetypes</strong> &amp; <strong>24 built-in presets</strong></li>
+        <li>All <strong>14 faction palettes</strong> &amp; full hull module controls</li>
+        <li><strong>48×48 &amp; 64×64</strong> cell sizes &amp; energy shield ring</li>
+        <li><strong>4-frame animated thruster strip</strong> + <strong>URP 2D emission glow mask PNG</strong></li>
+        <li><strong>4 / 9 / 16</strong> fleet roster sheet PNG export</li>
+        <li><strong>.hullloom.json</strong> deterministic preset export</li>
+        <li><strong>Unity 2022.3 LTS+ / Unity 6</strong> Editor plugin: pixel-identical C# engine, Multiple-Sprite auto-slicer &amp; 1-Click Ship Prefab</li>
+      </ul>
+      <a class="cta block" id="upgradeCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+      <p class="small">Also on the Unity Asset Store ($8.99).</p>
+    </div>
+  </section>
+</main>
+
+<section class="compare panel" aria-label="Lite vs Full comparison">
+  <h2>HullLoom Lite vs Full Version</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Lite (free)</th><th>Full Version ($5.99)</th></tr></thead>
+    <tbody>
+      <tr><td>Ship &amp; vehicle archetypes</td><td>4 (Interceptor, Assault Mech, Hover Tank, Stealth Dart)</td><td>All 16</td></tr>
+      <tr><td>Built-in presets</td><td>4 starter</td><td>All 24</td></tr>
+      <tr><td>Faction palettes</td><td>4</td><td>All 14</td></tr>
+      <tr><td>Seed &amp; randomize, outline &amp; orientation</td><td>✔</td><td>✔</td></tr>
+      <tr><td>Static ship PNG export</td><td>32×32</td><td>32×32, 48×48 &amp; 64×64</td></tr>
+      <tr><td>4-frame animated thruster / muzzle / shield strip PNG</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>4-frame URP 2D emission glow mask PNG</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>Fleet roster sheet PNG (4 / 9 / 16)</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>.hullloom.json preset export</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+      <tr><td>Unity 2022.3 LTS+ / Unity 6 Editor plugin, slicer &amp; 1-Click Ship Prefab</td><td><span class="lock">🔒 PRO</span></td><td>✔</td></tr>
+    </tbody>
+  </table>
+  <p class="center"><a class="cta" id="compareCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a></p>
+</section>
+
+<footer>
+  <nav class="foot-links">More free tools:
+    <a href="https://junwen0521.github.io/actorloom-lite/">ActorLoom Lite</a> ·
+    <a href="https://junwen0521.github.io/relicloom-lite/">RelicLoom Lite</a> ·
+    <a href="https://junwen0521.github.io/scapeloom-lite/">ScapeLoom Lite</a> ·
+    <a href="https://wuyoung.gumroad.com/">Wuyoung Gumroad Store</a>
+  </nav>
+  <div>Sprites you generate are 100% yours, royalty-free · Works fully offline from file:// or https:// · No AI/ML: 100% deterministic math-based pixel generation · Copyright (c) 2026 Zhang Jun Wen</div>
+</footer>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <h3 id="modalTitle">🔒 Full Version feature</h3>
+    <p id="modalText"></p>
+    <ul class="modal-list">
+      <li>16 archetypes &amp; 24 presets</li>
+      <li>14 faction palettes &amp; full hull module controls</li>
+      <li>48×48 &amp; 64×64 cells, energy shield ring</li>
+      <li>4-frame animated thruster strip &amp; URP 2D emission glow mask PNG</li>
+      <li>4 / 9 / 16 fleet roster sheets &amp; .hullloom.json presets</li>
+      <li>Unity 2022.3 LTS+ / Unity 6 Editor plugin &amp; 1-Click Ship Prefab</li>
+    </ul>
+    <a class="cta block" id="modalCta" href="https://wuyoung.gumroad.com/" target="_blank" rel="noopener">Get Full Version ($5.99)</a>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="lite.js"></script>
+</body>
+</html>
